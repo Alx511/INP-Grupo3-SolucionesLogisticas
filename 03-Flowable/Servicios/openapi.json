@@ -1,0 +1,1454 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Prospección y validación logística",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/empresas": {
+      "post": {
+        "operationId": "operacion1",
+        "summary": "Crear la ficha de empresa",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "empresaId",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "razonSocial": {
+                    "type": "string"
+                  },
+                  "ciudad": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "razonSocial",
+                  "ciudad"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/empresas/{empresaId}": {
+      "patch": {
+        "operationId": "operacion2",
+        "summary": "Clasificar la empresa",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "empresaId",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rubro": {
+                    "type": "string"
+                  },
+                  "actividad": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "rubro",
+                  "actividad"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "operacion4",
+        "summary": "Consultar la ficha antes de contactar",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "razonSocial": {
+                      "type": "string"
+                    },
+                    "ciudad": {
+                      "type": "string"
+                    },
+                    "rubro": {
+                      "type": "string"
+                    },
+                    "actividad": {
+                      "type": "string"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "empresaId",
+                    "razonSocial",
+                    "ciudad",
+                    "rubro",
+                    "actividad",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/empresas/{empresaId}/contactos": {
+      "post": {
+        "operationId": "operacion3",
+        "summary": "Identificar al interlocutor",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "contactoId": {
+                      "type": "integer"
+                    },
+                    "nombreContacto": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contactoId",
+                    "nombreContacto"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombreContacto": {
+                    "type": "string"
+                  },
+                  "cargo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "nombreContacto",
+                  "cargo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/interacciones": {
+      "post": {
+        "operationId": "registrarInteraccion",
+        "summary": "Registrar el acercamiento y su respuesta",
+        "tags": [
+          "interacciones"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "interaccionId": {
+                      "type": "integer"
+                    },
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "registroExitoso": {
+                      "type": "boolean"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "interaccionId",
+                    "empresaId",
+                    "registroExitoso",
+                    "estadoEmpresa"
+                  ]
+                },
+                "example": {
+                  "interaccionId": 101,
+                  "empresaId": 1,
+                  "registroExitoso": true,
+                  "estadoEmpresa": "CONTACTADA"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "empresaId": {
+                    "type": "integer"
+                  },
+                  "nombreContacto": {
+                    "type": "string"
+                  },
+                  "canal": {
+                    "type": "string",
+                    "enum": [
+                      "CORREO",
+                      "TELEFONO",
+                      "REUNION",
+                      "OTRO"
+                    ]
+                  },
+                  "fecha": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "respuesta": {
+                    "type": "string",
+                    "enum": [
+                      "INTERES",
+                      "PENDIENTE",
+                      "SIN_INTERES"
+                    ]
+                  },
+                  "observaciones": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "empresaId",
+                  "nombreContacto",
+                  "canal",
+                  "fecha",
+                  "respuesta",
+                  "observaciones"
+                ]
+              },
+              "example": {
+                "empresaId": 1,
+                "nombreContacto": "Ana Pérez",
+                "canal": "CORREO",
+                "fecha": "2026-12-30",
+                "respuesta": "INTERES",
+                "observaciones": "Acepta entrevista"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/empresas/{empresaId}/interacciones": {
+      "get": {
+        "operationId": "operacion6",
+        "summary": "Recuperar el historial de acercamientos",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "interaccionId": {
+                        "type": "integer"
+                      },
+                      "nombreContacto": {
+                        "type": "string"
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "canal": {
+                        "type": "string",
+                        "enum": [
+                          "CORREO",
+                          "TELEFONO",
+                          "REUNION",
+                          "OTRO"
+                        ]
+                      },
+                      "respuesta": {
+                        "type": "string",
+                        "enum": [
+                          "INTERES",
+                          "PENDIENTE",
+                          "SIN_INTERES"
+                        ]
+                      },
+                      "observaciones": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "interaccionId",
+                      "nombreContacto",
+                      "fecha",
+                      "canal",
+                      "respuesta",
+                      "observaciones"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/empresas/{empresaId}/seguimientos": {
+      "post": {
+        "operationId": "operacion7",
+        "summary": "Agendar la próxima acción",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "seguimientoId": {
+                      "type": "integer"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "seguimientoId",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "proximaAccion": {
+                    "type": "string"
+                  },
+                  "fechaSeguimiento": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "proximaAccion",
+                  "fechaSeguimiento"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/empresas/{empresaId}/descarte": {
+      "patch": {
+        "operationId": "operacion8",
+        "summary": "Registrar el descarte del prospecto",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "empresaId",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "motivo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "motivo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/empresas/{empresaId}/entrevistas": {
+      "post": {
+        "operationId": "operacion9",
+        "summary": "Documentar la entrevista",
+        "tags": [
+          "empresas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entrevistaId": {
+                      "type": "integer"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "entrevistaId",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "empresaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fechaEntrevista": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "interlocutor": {
+                    "type": "string"
+                  },
+                  "resumen": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fechaEntrevista",
+                  "interlocutor",
+                  "resumen"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entrevistas/{entrevistaId}/necesidades": {
+      "post": {
+        "operationId": "operacion10",
+        "summary": "Guardar una necesidad de la entrevista",
+        "tags": [
+          "entrevistas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "necesidadId": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "necesidadId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "entrevistaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "descripcionNecesidad": {
+                    "type": "string"
+                  },
+                  "impacto": {
+                    "type": "string"
+                  },
+                  "hayOportunidad": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "descripcionNecesidad",
+                  "impacto",
+                  "hayOportunidad"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oportunidades": {
+      "post": {
+        "operationId": "operacion11",
+        "summary": "Vincular una oportunidad con la empresa y la necesidad",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "oportunidadId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    },
+                    "estadoEmpresa": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oportunidadId",
+                    "estadoOportunidad",
+                    "estadoEmpresa"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "empresaId": {
+                    "type": "integer"
+                  },
+                  "necesidadId": {
+                    "type": "integer"
+                  },
+                  "titulo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "empresaId",
+                  "necesidadId",
+                  "titulo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oportunidades/{oportunidadId}": {
+      "get": {
+        "operationId": "operacion12",
+        "summary": "Consultar el avance de la oportunidad",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "oportunidadId": {
+                      "type": "integer"
+                    },
+                    "empresaId": {
+                      "type": "integer"
+                    },
+                    "necesidadId": {
+                      "type": "integer"
+                    },
+                    "titulo": {
+                      "type": "string"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oportunidadId",
+                    "empresaId",
+                    "necesidadId",
+                    "titulo",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "oportunidadId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/oportunidades/{oportunidadId}/viabilidad": {
+      "patch": {
+        "operationId": "operacion13",
+        "summary": "Guardar la evaluación de viabilidad",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "oportunidadId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oportunidadId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "oportunidadId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fundamento": {
+                    "type": "string"
+                  },
+                  "viable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fundamento",
+                  "viable"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oportunidades/{oportunidadId}/propuestas": {
+      "post": {
+        "operationId": "operacion14",
+        "summary": "Agregar una versión de la propuesta",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "propuestaId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "propuestaId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "oportunidadId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "versionPropuesta": {
+                    "type": "integer"
+                  },
+                  "solucion": {
+                    "type": "string"
+                  },
+                  "condicionesPropuestas": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "versionPropuesta",
+                  "solucion",
+                  "condicionesPropuestas"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/propuestas/{propuestaId}/respuesta": {
+      "patch": {
+        "operationId": "operacion15",
+        "summary": "Registrar la decisión de la empresa",
+        "tags": [
+          "propuestas"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "propuestaId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "propuestaId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propuestaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "decisionEmpresa": {
+                    "type": "string",
+                    "enum": [
+                      "ACEPTA",
+                      "RECHAZA"
+                    ]
+                  },
+                  "condicionesAcordadas": {
+                    "type": "string",
+                    "description": "Obligatorio si decisionEmpresa es ACEPTA"
+                  }
+                },
+                "required": [
+                  "decisionEmpresa"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/propuestas/{propuestaId}/pilotos": {
+      "post": {
+        "operationId": "operacion16",
+        "summary": "Registrar un intento de piloto aceptado",
+        "tags": [
+          "propuestas"
+        ],
+        "responses": {
+          "201": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pilotoId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pilotoId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "propuestaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "intento": {
+                    "type": "integer"
+                  },
+                  "criterioExito": {
+                    "type": "string"
+                  },
+                  "fechaPiloto": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "intento",
+                  "criterioExito",
+                  "fechaPiloto"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pilotos/{pilotoId}/resultados": {
+      "patch": {
+        "operationId": "operacion17",
+        "summary": "Guardar la evaluación del intento",
+        "tags": [
+          "pilotos"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pilotoId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pilotoId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pilotoId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resultados": {
+                    "type": "string"
+                  },
+                  "comentarios": {
+                    "type": "string"
+                  },
+                  "validada": {
+                    "type": "boolean"
+                  },
+                  "siguienteAccion": {
+                    "type": "string",
+                    "enum": [
+                      "REPETIR",
+                      "MODIFICAR",
+                      "CERRAR"
+                    ],
+                    "description": "Obligatorio si validada es false"
+                  }
+                },
+                "required": [
+                  "resultados",
+                  "comentarios",
+                  "validada"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oportunidades/{oportunidadId}/validacion": {
+      "patch": {
+        "operationId": "operacion18",
+        "summary": "Confirmar validación y próximos pasos",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "oportunidadId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oportunidadId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "oportunidadId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "proximosPasos": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "proximosPasos"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/oportunidades/{oportunidadId}/cierre": {
+      "patch": {
+        "operationId": "operacion19",
+        "summary": "Cerrar la oportunidad con motivo",
+        "tags": [
+          "oportunidades"
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "oportunidadId": {
+                      "type": "integer"
+                    },
+                    "estadoOportunidad": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "oportunidadId",
+                    "estadoOportunidad"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos"
+          },
+          "404": {
+            "description": "Referencia inexistente"
+          },
+          "409": {
+            "description": "Estado incompatible o duplicado"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "oportunidadId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "motivo": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "motivo"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

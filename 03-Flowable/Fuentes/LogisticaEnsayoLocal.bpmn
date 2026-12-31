@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="urn:iplacex:logistica" exporter="Flowable Design" exporterVersion="CLOUD-TRIAL-2026.1.4" design:palette="flowable-work-process-palette">
+  <collaboration id="Collaboration">
+    <participant id="Pool" name="Soluciones logísticas · Proceso propuesto" processRef="LogisticaEnsayoLocal"></participant>
+  </collaboration>
+  <process id="LogisticaEnsayoLocal" name="Logística · EnsayoLocal" isExecutable="true" flowable:candidateStarterGroups="flowableUser">
+    <extensionElements>
+      <flowable:candidates-type><![CDATA[all]]></flowable:candidates-type>
+      <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
+      <design:creationdate><![CDATA[2026-12-31T01:48:36.179Z]]></design:creationdate>
+      <design:modificationdate><![CDATA[2026-12-31T22:44:05.334Z]]></design:modificationdate>
+    </extensionElements>
+    <laneSet id="laneSet_LogisticaEnsayoLocal">
+      <lane id="Persona" name="Emprendedor">
+        <flowNodeRef>Registrar</flowNodeRef>
+        <flowNodeRef>Clasificar</flowNodeRef>
+        <flowNodeRef>Contacto</flowNodeRef>
+        <flowNodeRef>Seguimiento</flowNodeRef>
+        <flowNodeRef>Entrevista</flowNodeRef>
+        <flowNodeRef>Necesidad</flowNodeRef>
+        <flowNodeRef>FinProspecto</flowNodeRef>
+        <flowNodeRef>CrearOportunidad</flowNodeRef>
+        <flowNodeRef>Evaluar</flowNodeRef>
+        <flowNodeRef>Proponer</flowNodeRef>
+        <flowNodeRef>Acuerdo</flowNodeRef>
+        <flowNodeRef>Cerrar</flowNodeRef>
+        <flowNodeRef>Piloto</flowNodeRef>
+        <flowNodeRef>Resultados</flowNodeRef>
+        <flowNodeRef>Validar</flowNodeRef>
+        <flowNodeRef>FinPiloto</flowNodeRef>
+        <flowNodeRef>Retomar</flowNodeRef>
+        <flowNodeRef>Potencial</flowNodeRef>
+        <flowNodeRef>Viable</flowNodeRef>
+        <flowNodeRef>Preparar</flowNodeRef>
+        <flowNodeRef>Decision</flowNodeRef>
+        <flowNodeRef>Ensayo</flowNodeRef>
+        <flowNodeRef>Balance</flowNodeRef>
+        <flowNodeRef>Revision</flowNodeRef>
+        <flowNodeRef>Inicio</flowNodeRef>
+        <flowNodeRef>SinPotencial</flowNodeRef>
+        <flowNodeRef>Cerrada</flowNodeRef>
+        <flowNodeRef>Validada</flowNodeRef>
+        <flowNodeRef>FinalPiloto</flowNodeRef>
+        <flowNodeRef>F_Registrar_Clasificar</flowNodeRef>
+        <flowNodeRef>F_Clasificar_Retomar</flowNodeRef>
+        <flowNodeRef>F_Contacto_Hist</flowNodeRef>
+        <flowNodeRef>F_Seguimiento_Fecha</flowNodeRef>
+        <flowNodeRef>F_Entrevista_Necesidad</flowNodeRef>
+        <flowNodeRef>F_Necesidad_Potencial</flowNodeRef>
+        <flowNodeRef>F_FinProspecto_SinPotencial</flowNodeRef>
+        <flowNodeRef>F_Crear_Evaluar</flowNodeRef>
+        <flowNodeRef>F_Evaluar_Viable</flowNodeRef>
+        <flowNodeRef>F_Proponer_Acuerdo</flowNodeRef>
+        <flowNodeRef>F_Acuerdo_Decision</flowNodeRef>
+        <flowNodeRef>F_Cerrar_Cerrada</flowNodeRef>
+        <flowNodeRef>F_Piloto_Resultados</flowNodeRef>
+        <flowNodeRef>F_Resultados_Balance</flowNodeRef>
+        <flowNodeRef>F_Validar_Validada</flowNodeRef>
+        <flowNodeRef>F_FinPiloto_FinalPiloto</flowNodeRef>
+        <flowNodeRef>F_Retomar_Contacto</flowNodeRef>
+        <flowNodeRef>F_Potencial_FinProspecto</flowNodeRef>
+        <flowNodeRef>F_Potencial_Crear</flowNodeRef>
+        <flowNodeRef>F_Viable_Cerrar</flowNodeRef>
+        <flowNodeRef>F_Viable_Preparar</flowNodeRef>
+        <flowNodeRef>F_Preparar_Proponer</flowNodeRef>
+        <flowNodeRef>F_Decision_Cerrar</flowNodeRef>
+        <flowNodeRef>F_Decision_Ensayo</flowNodeRef>
+        <flowNodeRef>F_Ensayo_Piloto</flowNodeRef>
+        <flowNodeRef>F_Balance_Validar</flowNodeRef>
+        <flowNodeRef>F_Balance_Revision</flowNodeRef>
+        <flowNodeRef>F_Revision_FinPiloto</flowNodeRef>
+        <flowNodeRef>F_Revision_Ensayo</flowNodeRef>
+        <flowNodeRef>F_Revision_Preparar</flowNodeRef>
+        <flowNodeRef>F_Inicio_Registrar</flowNodeRef>
+      </lane>
+      <lane id="Sistema" name="Plataforma">
+        <flowNodeRef>Hist</flowNodeRef>
+        <flowNodeRef>Descartar</flowNodeRef>
+        <flowNodeRef>Respuesta</flowNodeRef>
+        <flowNodeRef>Fecha</flowNodeRef>
+        <flowNodeRef>Descartada</flowNodeRef>
+        <flowNodeRef>F_Hist_Respuesta</flowNodeRef>
+        <flowNodeRef>F_Descartar_Descartada</flowNodeRef>
+        <flowNodeRef>F_Respuesta_Seguimiento</flowNodeRef>
+        <flowNodeRef>F_Respuesta_Descartar</flowNodeRef>
+        <flowNodeRef>F_Respuesta_Entrevista</flowNodeRef>
+        <flowNodeRef>F_Fecha_Retomar</flowNodeRef>
+      </lane>
+    </laneSet>
+    <userTask id="Registrar" name="Registrar empresa y antecedentes" flowable:assignee="${iniciador}" flowable:formKey="logRegistrar" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Clasificar" name="Investigar, clasificar e identificar contacto" flowable:assignee="${iniciador}" flowable:formKey="logClasificar" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Contacto" name="Contactar y registrar canal y respuesta" flowable:assignee="${iniciador}" flowable:formKey="logContacto" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Seguimiento" name="Atender consultas y agendar seguimiento" flowable:assignee="${iniciador}" flowable:formKey="logSeguimiento" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Entrevista" name="Coordinar y realizar entrevista" flowable:assignee="${iniciador}" flowable:formKey="logEntrevista" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Necesidad" name="Documentar las necesidades identificadas" flowable:assignee="${iniciador}" flowable:formKey="logNecesidad" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="FinProspecto" name="Registrar motivo de descarte" flowable:assignee="${iniciador}" flowable:formKey="logFinProspecto" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="CrearOportunidad" name="Registrar oportunidad y vincular necesidad" flowable:assignee="${iniciador}" flowable:formKey="logCrearOportunidad" flowable:formFieldValidation="false">
+      <documentation>Asociar oportunidadId con empresaId y necesidadId. Iniciar estadoOportunidad en EVALUACION y cambiar estadoEmpresa a OPORTUNIDAD.</documentation>
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Evaluar" name="Evaluar viabilidad de la oportunidad" flowable:assignee="${iniciador}" flowable:formKey="logEvaluar" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Proponer" name="Elaborar y presentar propuesta" flowable:assignee="${iniciador}" flowable:formKey="logProponer" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Acuerdo" name="Registrar respuesta y condiciones" flowable:assignee="${iniciador}" flowable:formKey="logAcuerdo" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Cerrar" name="Registrar motivo de cierre" flowable:assignee="${iniciador}" flowable:formKey="logCerrar" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Piloto" name="Coordinar y realizar prueba piloto" flowable:assignee="${iniciador}" flowable:formKey="logPiloto" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Resultados" name="Registrar resultados y evaluar la solución" flowable:assignee="${iniciador}" flowable:formKey="logResultados" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="Validar" name="Registrar validación y próximos pasos" flowable:assignee="${iniciador}" flowable:formKey="logValidar" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="FinPiloto" name="Registrar motivo de cierre del piloto" flowable:assignee="${iniciador}" flowable:formKey="logFinPiloto" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="Retomar">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Potencial" name="¿Hay una oportunidad?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Viable" name="¿Es viable?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Preparar">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Decision" name="¿Qué decide la empresa?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Ensayo">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Balance" name="¿Se valida la solución?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Revision" name="¿Cómo seguir?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <startEvent id="Inicio" name="Empresa identificada" flowable:initiator="iniciador" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+        <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="SinPotencial" name="Prospecto descartado">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <endEvent id="Cerrada" name="Oportunidad cerrada">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <endEvent id="Validada" name="Solución validada para desarrollo">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <endEvent id="FinalPiloto" name="Oportunidad cerrada tras piloto">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="F_Registrar_Clasificar" sourceRef="Registrar" targetRef="Clasificar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Clasificar_Retomar" sourceRef="Clasificar" targetRef="Retomar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Contacto_Hist" sourceRef="Contacto" targetRef="Hist">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Seguimiento_Fecha" sourceRef="Seguimiento" targetRef="Fecha">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Entrevista_Necesidad" sourceRef="Entrevista" targetRef="Necesidad">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Necesidad_Potencial" sourceRef="Necesidad" targetRef="Potencial">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_FinProspecto_SinPotencial" sourceRef="FinProspecto" targetRef="SinPotencial">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Crear_Evaluar" sourceRef="CrearOportunidad" targetRef="Evaluar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Evaluar_Viable" sourceRef="Evaluar" targetRef="Viable">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Proponer_Acuerdo" sourceRef="Proponer" targetRef="Acuerdo">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Acuerdo_Decision" sourceRef="Acuerdo" targetRef="Decision">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Cerrar_Cerrada" sourceRef="Cerrar" targetRef="Cerrada">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Piloto_Resultados" sourceRef="Piloto" targetRef="Resultados">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Resultados_Balance" sourceRef="Resultados" targetRef="Balance">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Validar_Validada" sourceRef="Validar" targetRef="Validada">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_FinPiloto_FinalPiloto" sourceRef="FinPiloto" targetRef="FinalPiloto">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Retomar_Contacto" sourceRef="Retomar" targetRef="Contacto">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Potencial_FinProspecto" name="No" sourceRef="Potencial" targetRef="FinProspecto">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${hayOportunidad == false}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Potencial_Crear" name="Sí" sourceRef="Potencial" targetRef="CrearOportunidad">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${hayOportunidad == true}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Viable_Cerrar" name="No" sourceRef="Viable" targetRef="Cerrar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${viable == false}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Viable_Preparar" name="Sí" sourceRef="Viable" targetRef="Preparar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${viable == true}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Preparar_Proponer" sourceRef="Preparar" targetRef="Proponer">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Decision_Cerrar" name="Rechaza" sourceRef="Decision" targetRef="Cerrar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${decisionEmpresa == 'RECHAZA'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Decision_Ensayo" name="Acepta" sourceRef="Decision" targetRef="Ensayo">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${decisionEmpresa == 'ACEPTA'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Ensayo_Piloto" sourceRef="Ensayo" targetRef="Piloto">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Balance_Validar" name="Sí" sourceRef="Balance" targetRef="Validar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${validada == true}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Balance_Revision" name="No" sourceRef="Balance" targetRef="Revision">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${validada == false}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Revision_FinPiloto" name="Cerrar" sourceRef="Revision" targetRef="FinPiloto">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${siguienteAccion == 'CERRAR'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Revision_Ensayo" name="Repetir piloto" sourceRef="Revision" targetRef="Ensayo">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${siguienteAccion == 'REPETIR'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Revision_Preparar" name="Modificar propuesta" sourceRef="Revision" targetRef="Preparar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${siguienteAccion == 'MODIFICAR'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Inicio_Registrar" sourceRef="Inicio" targetRef="Registrar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <serviceTask id="Hist" name="Simular registro de contacto" flowable:expression="${true}" flowable:resultVariableName="registroSimulado">
+      <documentation>Ensayo sin API ni persistencia.</documentation>
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Descartar" name="Marcar empresa sin interés" flowable:expression="${'DESCARTADA'}" flowable:resultVariableName="estadoEmpresa">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <exclusiveGateway id="Respuesta" name="¿Qué respuesta se obtuvo?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <intermediateCatchEvent id="Fecha" name="Fecha de seguimiento">
+      <extensionElements>
+        <design:stencilid><![CDATA[IntermediateTimerEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <timerEventDefinition>
+        <timeDate>${fechaSeguimiento}</timeDate>
+      </timerEventDefinition>
+    </intermediateCatchEvent>
+    <endEvent id="Descartada" name="Empresa descartada">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="F_Hist_Respuesta" sourceRef="Hist" targetRef="Respuesta">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Descartar_Descartada" sourceRef="Descartar" targetRef="Descartada">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="F_Respuesta_Seguimiento" name="Pendiente" sourceRef="Respuesta" targetRef="Seguimiento">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${respuesta == 'PENDIENTE'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Respuesta_Descartar" name="Sin interés" sourceRef="Respuesta" targetRef="Descartar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${respuesta == 'SIN_INTERES'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Respuesta_Entrevista" name="Interés" sourceRef="Respuesta" targetRef="Entrevista">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${respuesta == 'INTERES'}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="F_Fecha_Retomar" sourceRef="Fecha" targetRef="Retomar">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Collaboration">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration" id="BPMNPlane_Collaboration">
+      <bpmndi:BPMNShape bpmnElement="Pool" id="BPMNShape_Pool">
+        <omgdc:Bounds height="1150.0" width="1780.0" x="10.0" y="10.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Persona" id="BPMNShape_Persona">
+        <omgdc:Bounds height="930.0" width="1750.0" x="40.0" y="230.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Registrar" id="BPMNShape_Registrar">
+        <omgdc:Bounds height="84.0" width="150.0" x="235.0" y="308.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Clasificar" id="BPMNShape_Clasificar">
+        <omgdc:Bounds height="84.0" width="150.0" x="435.0" y="308.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Contacto" id="BPMNShape_Contacto">
+        <omgdc:Bounds height="84.0" width="150.0" x="735.0" y="308.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Seguimiento" id="BPMNShape_Seguimiento">
+        <omgdc:Bounds height="84.0" width="150.0" x="960.0" y="308.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Entrevista" id="BPMNShape_Entrevista">
+        <omgdc:Bounds height="84.0" width="150.0" x="1195.0" y="308.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Necesidad" id="BPMNShape_Necesidad">
+        <omgdc:Bounds height="84.0" width="150.0" x="1395.0" y="526.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="FinProspecto" id="BPMNShape_FinProspecto">
+        <omgdc:Bounds height="84.0" width="150.0" x="1395.0" y="703.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="CrearOportunidad" id="BPMNShape_CrearOportunidad">
+        <omgdc:Bounds height="84.0" width="150.0" x="1005.0" y="526.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Evaluar" id="BPMNShape_Evaluar">
+        <omgdc:Bounds height="84.0" width="150.0" x="775.0" y="526.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Proponer" id="BPMNShape_Proponer">
+        <omgdc:Bounds height="84.0" width="150.0" x="235.0" y="526.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Acuerdo" id="BPMNShape_Acuerdo">
+        <omgdc:Bounds height="84.0" width="150.0" x="235.0" y="723.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Cerrar" id="BPMNShape_Cerrar">
+        <omgdc:Bounds height="84.0" width="150.0" x="590.0" y="723.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Piloto" id="BPMNShape_Piloto">
+        <omgdc:Bounds height="84.0" width="150.0" x="635.0" y="913.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Resultados" id="BPMNShape_Resultados">
+        <omgdc:Bounds height="84.0" width="150.0" x="860.0" y="913.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Validar" id="BPMNShape_Validar">
+        <omgdc:Bounds height="84.0" width="150.0" x="1295.0" y="913.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="FinPiloto" id="BPMNShape_FinPiloto">
+        <omgdc:Bounds height="84.0" width="150.0" x="1295.0" y="1028.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Retomar" id="BPMNShape_Retomar">
+        <omgdc:Bounds height="40.0" width="40.0" x="645.0" y="330.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Potencial" id="BPMNShape_Potencial">
+        <omgdc:Bounds height="40.0" width="40.0" x="1240.0" y="548.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="127.0" x="1207.0" y="491.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Viable" id="BPMNShape_Viable">
+        <omgdc:Bounds height="40.0" width="40.0" x="645.0" y="548.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="62.0" x="612.0" y="491.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Preparar" id="BPMNShape_Preparar">
+        <omgdc:Bounds height="40.0" width="40.0" x="490.0" y="548.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Decision" id="BPMNShape_Decision">
+        <omgdc:Bounds height="40.0" width="40.0" x="490.0" y="745.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="138.0" x="457.0" y="688.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Ensayo" id="BPMNShape_Ensayo">
+        <omgdc:Bounds height="40.0" width="40.0" x="490.0" y="935.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Balance" id="BPMNShape_Balance">
+        <omgdc:Bounds height="40.0" width="40.0" x="1120.0" y="935.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="124.0" x="1087.0" y="878.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Revision" id="BPMNShape_Revision">
+        <omgdc:Bounds height="40.0" width="40.0" x="1120.0" y="1050.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="82.0" x="1170.0" y="993.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Inicio" id="BPMNShape_Inicio">
+        <omgdc:Bounds height="30.0" width="30.0" x="130.0" y="335.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="115.0" x="92.0" y="375.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="SinPotencial" id="BPMNShape_SinPotencial">
+        <omgdc:Bounds height="28.0" width="28.0" x="1686.0" y="731.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="121.0" x="1647.0" y="770.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Cerrada" id="BPMNShape_Cerrada">
+        <omgdc:Bounds height="28.0" width="28.0" x="836.0" y="751.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="113.0" x="797.0" y="790.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Validada" id="BPMNShape_Validada">
+        <omgdc:Bounds height="28.0" width="28.0" x="1596.0" y="941.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="181.0" x="1557.0" y="980.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="FinalPiloto" id="BPMNShape_FinalPiloto">
+        <omgdc:Bounds height="28.0" width="28.0" x="1596.0" y="1056.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="171.0" x="1557.0" y="1095.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Sistema" id="BPMNShape_Sistema">
+        <omgdc:Bounds height="220.0" width="1750.0" x="40.0" y="10.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Hist" id="BPMNShape_Hist">
+        <omgdc:Bounds height="84.0" width="150.0" x="735.0" y="75.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Descartar" id="BPMNShape_Descartar">
+        <omgdc:Bounds height="84.0" width="150.0" x="1365.0" y="75.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Respuesta" id="BPMNShape_Respuesta">
+        <omgdc:Bounds height="40.0" width="40.0" x="1015.0" y="97.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="149.0" x="923.0" y="144.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Fecha" id="BPMNShape_Fecha">
+        <omgdc:Bounds height="30.0" width="30.0" x="650.0" y="102.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="120.0" x="599.0" y="51.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Descartada" id="BPMNShape_Descartada">
+        <omgdc:Bounds height="28.0" width="28.0" x="1636.0" y="103.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="113.0" x="1597.0" y="142.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="F_Registrar_Clasificar" id="BPMNEdge_F_Registrar_Clasificar" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="385.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="435.0" y="350.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Acuerdo_Decision" id="BPMNEdge_F_Acuerdo_Decision" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="385.0" y="765.0"></omgdi:waypoint>
+        <omgdi:waypoint x="490.0" y="765.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_FinProspecto_SinPotencial" id="BPMNEdge_F_FinProspecto_SinPotencial" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="1545.0" y="745.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1686.0" y="745.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Evaluar_Viable" id="BPMNEdge_F_Evaluar_Viable" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="775.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="685.0" y="568.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Revision_FinPiloto" id="BPMNEdge_F_Revision_FinPiloto" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1160.0" y="1070.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1295.0" y="1070.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="34.0" x="1180.0" y="1035.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Revision_Preparar" id="BPMNEdge_F_Revision_Preparar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1140.0" y="1090.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1140.0" y="1130.0"></omgdi:waypoint>
+        <omgdi:waypoint x="120.0" y="1130.0"></omgdi:waypoint>
+        <omgdi:waypoint x="120.0" y="451.0"></omgdi:waypoint>
+        <omgdi:waypoint x="510.0" y="451.0"></omgdi:waypoint>
+        <omgdi:waypoint x="510.0" y="548.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="110.0" x="355.0" y="1092.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Viable_Preparar" id="BPMNEdge_F_Viable_Preparar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="645.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="530.0" y="568.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="10.0" x="542.0" y="532.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Balance_Validar" id="BPMNEdge_F_Balance_Validar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1160.0" y="955.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1295.0" y="955.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="10.0" x="1180.0" y="920.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Respuesta_Entrevista" id="BPMNEdge_F_Respuesta_Entrevista" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1055.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1270.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1270.0" y="308.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="38.0" x="1277.0" y="242.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Piloto_Resultados" id="BPMNEdge_F_Piloto_Resultados" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="785.0" y="955.0"></omgdi:waypoint>
+        <omgdi:waypoint x="860.0" y="955.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Cerrar_Cerrada" id="BPMNEdge_F_Cerrar_Cerrada" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="740.0" y="765.0"></omgdi:waypoint>
+        <omgdi:waypoint x="836.0" y="765.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Ensayo_Piloto" id="BPMNEdge_F_Ensayo_Piloto" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="530.0" y="955.0"></omgdi:waypoint>
+        <omgdi:waypoint x="635.0" y="955.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Proponer_Acuerdo" id="BPMNEdge_F_Proponer_Acuerdo" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="310.0" y="610.0"></omgdi:waypoint>
+        <omgdi:waypoint x="310.0" y="723.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Respuesta_Seguimiento" id="BPMNEdge_F_Respuesta_Seguimiento" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1035.0" y="137.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1035.0" y="308.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="55.0" x="1040.0" y="190.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Resultados_Balance" id="BPMNEdge_F_Resultados_Balance" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1010.0" y="955.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1120.0" y="955.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Contacto_Hist" id="BPMNEdge_F_Contacto_Hist" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="810.0" y="308.0"></omgdi:waypoint>
+        <omgdi:waypoint x="810.0" y="159.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Fecha_Retomar" id="BPMNEdge_F_Fecha_Retomar" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="665.0" y="132.0"></omgdi:waypoint>
+        <omgdi:waypoint x="665.0" y="330.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Balance_Revision" id="BPMNEdge_F_Balance_Revision" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1140.0" y="975.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1140.0" y="1050.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="16.0" x="1055.0" y="994.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Revision_Ensayo" id="BPMNEdge_F_Revision_Ensayo" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1120.0" y="1070.0"></omgdi:waypoint>
+        <omgdi:waypoint x="510.0" y="1070.0"></omgdi:waypoint>
+        <omgdi:waypoint x="510.0" y="975.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="74.0" x="670.0" y="1035.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Clasificar_Retomar" id="BPMNEdge_F_Clasificar_Retomar" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="585.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="645.0" y="350.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Validar_Validada" id="BPMNEdge_F_Validar_Validada" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="1445.0" y="955.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1596.0" y="955.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Retomar_Contacto" id="BPMNEdge_F_Retomar_Contacto" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="685.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="735.0" y="350.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Crear_Evaluar" id="BPMNEdge_F_Crear_Evaluar" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1005.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="925.0" y="568.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Potencial_FinProspecto" id="BPMNEdge_F_Potencial_FinProspecto" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1260.0" y="588.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1260.0" y="745.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1395.0" y="745.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="16.0" x="1263.0" y="630.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Potencial_Crear" id="BPMNEdge_F_Potencial_Crear" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1240.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1155.0" y="568.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="10.0" x="1153.0" y="533.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Entrevista_Necesidad" id="BPMNEdge_F_Entrevista_Necesidad" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1270.0" y="392.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1270.0" y="457.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1470.0" y="457.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1470.0" y="526.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Preparar_Proponer" id="BPMNEdge_F_Preparar_Proponer" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="490.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="385.0" y="568.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Decision_Cerrar" id="BPMNEdge_F_Decision_Cerrar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="530.0" y="765.0"></omgdi:waypoint>
+        <omgdi:waypoint x="590.0" y="765.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="47.0" x="519.0" y="730.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Necesidad_Potencial" id="BPMNEdge_F_Necesidad_Potencial" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1395.0" y="568.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1280.0" y="568.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Respuesta_Descartar" id="BPMNEdge_F_Respuesta_Descartar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="1035.0" y="97.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1035.0" y="32.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1440.0" y="32.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1440.0" y="75.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="58.0" x="1210.0" y="40.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_FinPiloto_FinalPiloto" id="BPMNEdge_F_FinPiloto_FinalPiloto" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="1445.0" y="1070.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1596.0" y="1070.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Descartar_Descartada" id="BPMNEdge_F_Descartar_Descartada" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="1515.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1636.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Hist_Respuesta" id="BPMNEdge_F_Hist_Respuesta" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="885.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1015.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Decision_Ensayo" id="BPMNEdge_F_Decision_Ensayo" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="510.0" y="785.0"></omgdi:waypoint>
+        <omgdi:waypoint x="510.0" y="935.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="39.0" x="516.0" y="847.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Viable_Cerrar" id="BPMNEdge_F_Viable_Cerrar" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="665.0" y="588.0"></omgdi:waypoint>
+        <omgdi:waypoint x="665.0" y="723.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="16.0" x="670.0" y="637.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Seguimiento_Fecha" id="BPMNEdge_F_Seguimiento_Fecha" flowable:sourceDockerX="75.0" flowable:sourceDockerY="42.0" flowable:targetDockerX="15.0" flowable:targetDockerY="15.0">
+        <omgdi:waypoint x="960.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="924.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="924.0" y="273.0"></omgdi:waypoint>
+        <omgdi:waypoint x="725.0" y="273.0"></omgdi:waypoint>
+        <omgdi:waypoint x="725.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="680.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="F_Inicio_Registrar" id="BPMNEdge_F_Inicio_Registrar" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="75.0" flowable:targetDockerY="42.0">
+        <omgdi:waypoint x="160.0" y="350.0"></omgdi:waypoint>
+        <omgdi:waypoint x="235.0" y="350.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
