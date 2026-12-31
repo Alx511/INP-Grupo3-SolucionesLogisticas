@@ -9,7 +9,7 @@ Integración de Plataformas - Iplacex.
 ## Grupo
 Grupo 3.
 
-## Responsables
+## Responsable
 Ignacio Aracena Cortez
 
 ## Descripción
