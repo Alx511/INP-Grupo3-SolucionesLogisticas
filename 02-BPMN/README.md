@@ -9,10 +9,8 @@ Integración de Plataformas - Iplacex.
 ## Grupo
 Grupo 3.
 
-## Integrantes
-- Alexis Sanhueza Parra
-- Gabriel Méndez Marchant
-- Ignacio Aracena Cortez
+## Integrante
+Ignacio Aracena Cortez
 
 ## Descripción
 En esta carpeta se almacenarán los diagramas BPMN del proyecto.
