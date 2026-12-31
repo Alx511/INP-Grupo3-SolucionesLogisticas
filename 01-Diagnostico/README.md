@@ -10,9 +10,7 @@ Integración de Plataformas - Iplacex.
 Grupo 3.
 
 ## Responsables
-- Alexis Sanhueza Parra
-- Gabriel Méndez Marchant
-- Ignacio Aracena Cortez
+Ignacio Aracena Cortez
 
 ## Descripción
 En esta sección se documentará el diagnóstico del emprendimiento,
