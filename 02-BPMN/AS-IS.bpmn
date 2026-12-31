@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_AS_IS" targetNamespace="urn:iplacex:logistica">
+  <bpmn:process id="AS_IS" name="Exploración inicial sin proceso formal" isExecutable="false">
+    <bpmn:startEvent id="Inicio" name="Necesidad de explorar el mercado">
+      <bpmn:outgoing>F_Inicio_Explorar</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Explorar" name="S1 · Identificar una empresa de interés">
+      <bpmn:incoming>F_Inicio_Explorar</bpmn:incoming>
+      <bpmn:outgoing>F_Explorar_Conversar</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Conversar" name="S1 · Consultar por sus problemas">
+      <bpmn:incoming>F_Explorar_Conversar</bpmn:incoming>
+      <bpmn:outgoing>F_Conversar_Hallazgo</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Hallazgo" name="S2 · ¿Surge una necesidad?">
+      <bpmn:incoming>F_Conversar_Hallazgo</bpmn:incoming>
+      <bpmn:outgoing>F_Hallazgo_SinHallazgo</bpmn:outgoing>
+      <bpmn:outgoing>F_Hallazgo_Considerar</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="SinHallazgo" name="Sin necesidad identificada">
+      <bpmn:incoming>F_Hallazgo_SinHallazgo</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Considerar" name="S2 · Considerar una posible colaboración">
+      <bpmn:incoming>F_Hallazgo_Considerar</bpmn:incoming>
+      <bpmn:outgoing>F_Considerar_SinMetodo</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="SinMetodo" name="Sin método formal de validación">
+      <bpmn:incoming>F_Considerar_SinMetodo</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_Inicio_Explorar" sourceRef="Inicio" targetRef="Explorar"/>
+    <bpmn:sequenceFlow id="F_Explorar_Conversar" sourceRef="Explorar" targetRef="Conversar"/>
+    <bpmn:sequenceFlow id="F_Conversar_Hallazgo" sourceRef="Conversar" targetRef="Hallazgo"/>
+    <bpmn:sequenceFlow id="F_Hallazgo_SinHallazgo" sourceRef="Hallazgo" targetRef="SinHallazgo" name="No"/>
+    <bpmn:sequenceFlow id="F_Hallazgo_Considerar" sourceRef="Hallazgo" targetRef="Considerar" name="Sí"/>
+    <bpmn:sequenceFlow id="F_Considerar_SinMetodo" sourceRef="Considerar" targetRef="SinMetodo"/>
+    <bpmn:textAnnotation id="Nota1">
+      <bpmn:text>Hecho confirmado · No existe un mecanismo formal de prospección ni seguimiento. Las actividades S1 y S2 son supuestos que deben confirmarse con el emprendedor.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Nota2">
+      <bpmn:text>Hecho confirmado · No hay un procedimiento formal para evaluar oportunidades, coordinar pilotos ni registrar sus resultados.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A1" sourceRef="Explorar" targetRef="Nota1" associationDirection="None"/>
+    <bpmn:association id="A2" sourceRef="Considerar" targetRef="Nota2" associationDirection="None"/>
+  </bpmn:process>
+  <bpmn:collaboration id="Colab">
+    <bpmn:participant id="Pool" processRef="AS_IS" name="Emprendimiento logístico · Situación actual"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_AS_IS">
+    <bpmndi:BPMNPlane id="Plane_AS_IS" bpmnElement="Colab">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="10" y="10" width="1170" height="455"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio" bioc:fill="#D8F5E8" bioc:stroke="#126249">
+        <dc:Bounds x="117" y="202" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="82" y="245" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Explorar_di" bpmnElement="Explorar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="255" y="178" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Conversar_di" bpmnElement="Conversar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="475" y="178" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Hallazgo_di" bpmnElement="Hallazgo" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="730" y="195" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="702" y="143" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SinHallazgo_di" bpmnElement="SinHallazgo" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="1012" y="202" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="977" y="245" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Considerar_di" bpmnElement="Considerar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="680" y="328" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SinMetodo_di" bpmnElement="SinMetodo" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="1012" y="352" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="977" y="395" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_Inicio_Explorar_di" bpmnElement="F_Inicio_Explorar">
+        <di:waypoint x="153" y="220"/>
+        <di:waypoint x="255" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Explorar_Conversar_di" bpmnElement="F_Explorar_Conversar">
+        <di:waypoint x="405" y="220"/>
+        <di:waypoint x="475" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Conversar_Hallazgo_di" bpmnElement="F_Conversar_Hallazgo">
+        <di:waypoint x="625" y="220"/>
+        <di:waypoint x="730" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Hallazgo_SinHallazgo_di" bpmnElement="F_Hallazgo_SinHallazgo">
+        <di:waypoint x="780" y="220"/>
+        <di:waypoint x="1012" y="220"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="848" y="190" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Hallazgo_Considerar_di" bpmnElement="F_Hallazgo_Considerar">
+        <di:waypoint x="755" y="245"/>
+        <di:waypoint x="755" y="328"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="760" y="259" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Considerar_SinMetodo_di" bpmnElement="F_Considerar_SinMetodo">
+        <di:waypoint x="830" y="370"/>
+        <di:waypoint x="1012" y="370"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Nota1_di" bpmnElement="Nota1">
+        <dc:Bounds x="245" y="44" width="410" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Nota2_di" bpmnElement="Nota2">
+        <dc:Bounds x="185" y="335" width="390" height="74"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A1_di" bpmnElement="A1">
+        <di:waypoint x="330" y="178"/>
+        <di:waypoint x="330" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="A2_di" bpmnElement="A2">
+        <di:waypoint x="680" y="370"/>
+        <di:waypoint x="575" y="370"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

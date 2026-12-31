@@ -1,0 +1,659 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_TO_BE" targetNamespace="urn:iplacex:logistica">
+  <bpmn:process id="TO_BE" name="Prospección, evaluación y validación" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Sistema" name="Plataforma">
+        <bpmn:flowNodeRef>Hist</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fecha</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Respuesta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Descartar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Descartada</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Persona" name="Emprendedor">
+        <bpmn:flowNodeRef>Inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Registrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Clasificar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Retomar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Contacto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Seguimiento</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Entrevista</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Necesidad</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Potencial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FinProspecto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SinPotencial</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CrearOportunidad</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evaluar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Viable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Preparar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Proponer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Acuerdo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cerrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Cerrada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ensayo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Piloto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Resultados</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Balance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Validar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Validada</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Revision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FinPiloto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FinalPiloto</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Inicio" name="Empresa identificada">
+      <bpmn:outgoing>F_Inicio_Registrar</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Registrar" name="Registrar empresa y antecedentes">
+      <bpmn:incoming>F_Inicio_Registrar</bpmn:incoming>
+      <bpmn:outgoing>F_Registrar_Clasificar</bpmn:outgoing>
+      <bpmn:property id="Salida_Ficha_dato" name="resultado"/>
+      <bpmn:dataOutputAssociation id="Salida_Ficha">
+        <bpmn:sourceRef>Salida_Ficha_dato</bpmn:sourceRef>
+        <bpmn:targetRef>Ficha</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Clasificar" name="Investigar, clasificar e identificar contacto">
+      <bpmn:incoming>F_Registrar_Clasificar</bpmn:incoming>
+      <bpmn:outgoing>F_Clasificar_Retomar</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Retomar" name="">
+      <bpmn:incoming>F_Clasificar_Retomar</bpmn:incoming>
+      <bpmn:incoming>F_Fecha_Retomar</bpmn:incoming>
+      <bpmn:outgoing>F_Retomar_Contacto</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Contacto" name="Contactar y registrar canal y respuesta">
+      <bpmn:incoming>F_Retomar_Contacto</bpmn:incoming>
+      <bpmn:outgoing>F_Contacto_Hist</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Hist" name="Actualizar historial de contacto">
+      <bpmn:documentation>Integración prevista mediante RegistrarInteraccionWorker, tópico registrar-interaccion y POST /api/interacciones. Solo completar tras confirmar el registro. La variable respuesta determina el camino siguiente.</bpmn:documentation>
+      <bpmn:incoming>F_Contacto_Hist</bpmn:incoming>
+      <bpmn:outgoing>F_Hist_Respuesta</bpmn:outgoing>
+      <bpmn:property id="Salida_Registro_dato" name="resultado"/>
+      <bpmn:dataOutputAssociation id="Salida_Registro">
+        <bpmn:sourceRef>Salida_Registro_dato</bpmn:sourceRef>
+        <bpmn:targetRef>Registro</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="Fecha" name="Fecha de seguimiento">
+      <bpmn:incoming>F_Seguimiento_Fecha</bpmn:incoming>
+      <bpmn:outgoing>F_Fecha_Retomar</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Espera"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Respuesta" name="¿Qué respuesta se obtuvo?">
+      <bpmn:incoming>F_Hist_Respuesta</bpmn:incoming>
+      <bpmn:outgoing>F_Respuesta_Seguimiento</bpmn:outgoing>
+      <bpmn:outgoing>F_Respuesta_Descartar</bpmn:outgoing>
+      <bpmn:outgoing>F_Respuesta_Entrevista</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Seguimiento" name="Atender consultas y agendar seguimiento">
+      <bpmn:incoming>F_Respuesta_Seguimiento</bpmn:incoming>
+      <bpmn:outgoing>F_Seguimiento_Fecha</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Descartar" name="Marcar empresa sin interés">
+      <bpmn:incoming>F_Respuesta_Descartar</bpmn:incoming>
+      <bpmn:outgoing>F_Descartar_Descartada</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Descartada" name="Empresa descartada">
+      <bpmn:incoming>F_Descartar_Descartada</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Entrevista" name="Coordinar y realizar entrevista">
+      <bpmn:incoming>F_Respuesta_Entrevista</bpmn:incoming>
+      <bpmn:outgoing>F_Entrevista_Necesidad</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Necesidad" name="Documentar las necesidades identificadas">
+      <bpmn:incoming>F_Entrevista_Necesidad</bpmn:incoming>
+      <bpmn:outgoing>F_Necesidad_Potencial</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Potencial" name="¿Hay una oportunidad?">
+      <bpmn:incoming>F_Necesidad_Potencial</bpmn:incoming>
+      <bpmn:outgoing>F_Potencial_FinProspecto</bpmn:outgoing>
+      <bpmn:outgoing>F_Potencial_Crear</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="FinProspecto" name="Registrar motivo de descarte">
+      <bpmn:incoming>F_Potencial_FinProspecto</bpmn:incoming>
+      <bpmn:outgoing>F_FinProspecto_SinPotencial</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="SinPotencial" name="Prospecto descartado">
+      <bpmn:incoming>F_FinProspecto_SinPotencial</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="CrearOportunidad" name="Registrar oportunidad y vincular necesidad">
+      <bpmn:documentation>Asociar oportunidadId con empresaId y necesidadId. Iniciar estadoOportunidad en EVALUACION y cambiar estadoEmpresa a OPORTUNIDAD.</bpmn:documentation>
+      <bpmn:incoming>F_Potencial_Crear</bpmn:incoming>
+      <bpmn:outgoing>F_Crear_Evaluar</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Evaluar" name="Evaluar viabilidad de la oportunidad">
+      <bpmn:incoming>F_Crear_Evaluar</bpmn:incoming>
+      <bpmn:outgoing>F_Evaluar_Viable</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Viable" name="¿Es viable?">
+      <bpmn:incoming>F_Evaluar_Viable</bpmn:incoming>
+      <bpmn:outgoing>F_Viable_Cerrar</bpmn:outgoing>
+      <bpmn:outgoing>F_Viable_Preparar</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Preparar" name="">
+      <bpmn:incoming>F_Viable_Preparar</bpmn:incoming>
+      <bpmn:incoming>F_Revision_Preparar</bpmn:incoming>
+      <bpmn:outgoing>F_Preparar_Proponer</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Proponer" name="Elaborar y presentar propuesta">
+      <bpmn:incoming>F_Preparar_Proponer</bpmn:incoming>
+      <bpmn:outgoing>F_Proponer_Acuerdo</bpmn:outgoing>
+      <bpmn:property id="Salida_Propuesta_dato" name="resultado"/>
+      <bpmn:dataOutputAssociation id="Salida_Propuesta">
+        <bpmn:sourceRef>Salida_Propuesta_dato</bpmn:sourceRef>
+        <bpmn:targetRef>Propuesta</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="Acuerdo" name="Registrar respuesta y condiciones">
+      <bpmn:incoming>F_Proponer_Acuerdo</bpmn:incoming>
+      <bpmn:outgoing>F_Acuerdo_Decision</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Decision" name="¿Qué decide la empresa?">
+      <bpmn:incoming>F_Acuerdo_Decision</bpmn:incoming>
+      <bpmn:outgoing>F_Decision_Cerrar</bpmn:outgoing>
+      <bpmn:outgoing>F_Decision_Ensayo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Cerrar" name="Registrar motivo de cierre">
+      <bpmn:incoming>F_Viable_Cerrar</bpmn:incoming>
+      <bpmn:incoming>F_Decision_Cerrar</bpmn:incoming>
+      <bpmn:outgoing>F_Cerrar_Cerrada</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Cerrada" name="Oportunidad cerrada">
+      <bpmn:incoming>F_Cerrar_Cerrada</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Ensayo" name="">
+      <bpmn:incoming>F_Decision_Ensayo</bpmn:incoming>
+      <bpmn:incoming>F_Revision_Ensayo</bpmn:incoming>
+      <bpmn:outgoing>F_Ensayo_Piloto</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Piloto" name="Coordinar y realizar prueba piloto">
+      <bpmn:incoming>F_Ensayo_Piloto</bpmn:incoming>
+      <bpmn:outgoing>F_Piloto_Resultados</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Resultados" name="Registrar resultados y evaluar la solución">
+      <bpmn:incoming>F_Piloto_Resultados</bpmn:incoming>
+      <bpmn:outgoing>F_Resultados_Balance</bpmn:outgoing>
+      <bpmn:property id="Salida_Resultado_dato" name="resultado"/>
+      <bpmn:dataOutputAssociation id="Salida_Resultado">
+        <bpmn:sourceRef>Salida_Resultado_dato</bpmn:sourceRef>
+        <bpmn:targetRef>Resultado</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Balance" name="¿Se valida la solución?">
+      <bpmn:incoming>F_Resultados_Balance</bpmn:incoming>
+      <bpmn:outgoing>F_Balance_Validar</bpmn:outgoing>
+      <bpmn:outgoing>F_Balance_Revision</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Validar" name="Registrar validación y próximos pasos">
+      <bpmn:incoming>F_Balance_Validar</bpmn:incoming>
+      <bpmn:outgoing>F_Validar_Validada</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Validada" name="Solución validada para desarrollo">
+      <bpmn:incoming>F_Validar_Validada</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Revision" name="¿Cómo seguir?">
+      <bpmn:incoming>F_Balance_Revision</bpmn:incoming>
+      <bpmn:outgoing>F_Revision_FinPiloto</bpmn:outgoing>
+      <bpmn:outgoing>F_Revision_Ensayo</bpmn:outgoing>
+      <bpmn:outgoing>F_Revision_Preparar</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="FinPiloto" name="Registrar motivo de cierre del piloto">
+      <bpmn:incoming>F_Revision_FinPiloto</bpmn:incoming>
+      <bpmn:outgoing>F_FinPiloto_FinalPiloto</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="FinalPiloto" name="Oportunidad cerrada tras piloto">
+      <bpmn:incoming>F_FinPiloto_FinalPiloto</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_Inicio_Registrar" sourceRef="Inicio" targetRef="Registrar"/>
+    <bpmn:sequenceFlow id="F_Registrar_Clasificar" sourceRef="Registrar" targetRef="Clasificar"/>
+    <bpmn:sequenceFlow id="F_Clasificar_Retomar" sourceRef="Clasificar" targetRef="Retomar"/>
+    <bpmn:sequenceFlow id="F_Retomar_Contacto" sourceRef="Retomar" targetRef="Contacto"/>
+    <bpmn:sequenceFlow id="F_Contacto_Hist" sourceRef="Contacto" targetRef="Hist"/>
+    <bpmn:sequenceFlow id="F_Hist_Respuesta" sourceRef="Hist" targetRef="Respuesta"/>
+    <bpmn:sequenceFlow id="F_Respuesta_Seguimiento" sourceRef="Respuesta" targetRef="Seguimiento" name="Pendiente"/>
+    <bpmn:sequenceFlow id="F_Seguimiento_Fecha" sourceRef="Seguimiento" targetRef="Fecha"/>
+    <bpmn:sequenceFlow id="F_Fecha_Retomar" sourceRef="Fecha" targetRef="Retomar"/>
+    <bpmn:sequenceFlow id="F_Respuesta_Descartar" sourceRef="Respuesta" targetRef="Descartar" name="Sin interés"/>
+    <bpmn:sequenceFlow id="F_Descartar_Descartada" sourceRef="Descartar" targetRef="Descartada"/>
+    <bpmn:sequenceFlow id="F_Respuesta_Entrevista" sourceRef="Respuesta" targetRef="Entrevista" name="Interés"/>
+    <bpmn:sequenceFlow id="F_Entrevista_Necesidad" sourceRef="Entrevista" targetRef="Necesidad"/>
+    <bpmn:sequenceFlow id="F_Necesidad_Potencial" sourceRef="Necesidad" targetRef="Potencial"/>
+    <bpmn:sequenceFlow id="F_Potencial_FinProspecto" sourceRef="Potencial" targetRef="FinProspecto" name="No"/>
+    <bpmn:sequenceFlow id="F_FinProspecto_SinPotencial" sourceRef="FinProspecto" targetRef="SinPotencial"/>
+    <bpmn:sequenceFlow id="F_Potencial_Crear" sourceRef="Potencial" targetRef="CrearOportunidad" name="Sí"/>
+    <bpmn:sequenceFlow id="F_Crear_Evaluar" sourceRef="CrearOportunidad" targetRef="Evaluar"/>
+    <bpmn:sequenceFlow id="F_Evaluar_Viable" sourceRef="Evaluar" targetRef="Viable"/>
+    <bpmn:sequenceFlow id="F_Viable_Cerrar" sourceRef="Viable" targetRef="Cerrar" name="No"/>
+    <bpmn:sequenceFlow id="F_Viable_Preparar" sourceRef="Viable" targetRef="Preparar" name="Sí"/>
+    <bpmn:sequenceFlow id="F_Preparar_Proponer" sourceRef="Preparar" targetRef="Proponer"/>
+    <bpmn:sequenceFlow id="F_Proponer_Acuerdo" sourceRef="Proponer" targetRef="Acuerdo"/>
+    <bpmn:sequenceFlow id="F_Acuerdo_Decision" sourceRef="Acuerdo" targetRef="Decision"/>
+    <bpmn:sequenceFlow id="F_Decision_Cerrar" sourceRef="Decision" targetRef="Cerrar" name="Rechaza"/>
+    <bpmn:sequenceFlow id="F_Cerrar_Cerrada" sourceRef="Cerrar" targetRef="Cerrada"/>
+    <bpmn:sequenceFlow id="F_Decision_Ensayo" sourceRef="Decision" targetRef="Ensayo" name="Acepta"/>
+    <bpmn:sequenceFlow id="F_Ensayo_Piloto" sourceRef="Ensayo" targetRef="Piloto"/>
+    <bpmn:sequenceFlow id="F_Piloto_Resultados" sourceRef="Piloto" targetRef="Resultados"/>
+    <bpmn:sequenceFlow id="F_Resultados_Balance" sourceRef="Resultados" targetRef="Balance"/>
+    <bpmn:sequenceFlow id="F_Balance_Validar" sourceRef="Balance" targetRef="Validar" name="Sí"/>
+    <bpmn:sequenceFlow id="F_Validar_Validada" sourceRef="Validar" targetRef="Validada"/>
+    <bpmn:sequenceFlow id="F_Balance_Revision" sourceRef="Balance" targetRef="Revision" name="No"/>
+    <bpmn:sequenceFlow id="F_Revision_FinPiloto" sourceRef="Revision" targetRef="FinPiloto" name="Cerrar"/>
+    <bpmn:sequenceFlow id="F_FinPiloto_FinalPiloto" sourceRef="FinPiloto" targetRef="FinalPiloto"/>
+    <bpmn:sequenceFlow id="F_Revision_Ensayo" sourceRef="Revision" targetRef="Ensayo" name="Repetir piloto"/>
+    <bpmn:sequenceFlow id="F_Revision_Preparar" sourceRef="Revision" targetRef="Preparar" name="Modificar propuesta"/>
+    <bpmn:dataObject id="Ficha_obj"/>
+    <bpmn:dataObjectReference id="Ficha" dataObjectRef="Ficha_obj" name="Ficha de empresa"/>
+    <bpmn:dataStoreReference id="Registro" dataStoreRef="Historial" name="Historial de contactos"/>
+    <bpmn:dataObject id="Propuesta_obj"/>
+    <bpmn:dataObjectReference id="Propuesta" dataObjectRef="Propuesta_obj" name="Propuesta"/>
+    <bpmn:dataObject id="Resultado_obj"/>
+    <bpmn:dataObjectReference id="Resultado" dataObjectRef="Resultado_obj" name="Resultados del piloto"/>
+  </bpmn:process>
+  <bpmn:collaboration id="Colab">
+    <bpmn:participant id="Pool" processRef="TO_BE" name="Soluciones logísticas · Proceso propuesto"/>
+  </bpmn:collaboration>
+  <bpmn:dataStore id="Historial" name="Historial de contactos"/>
+  <bpmndi:BPMNDiagram id="Diagram_TO_BE">
+    <bpmndi:BPMNPlane id="Plane_TO_BE" bpmnElement="Colab">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="10" y="10" width="1780" height="1150"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sistema_di" bpmnElement="Sistema" isHorizontal="true">
+        <dc:Bounds x="40" y="10" width="1750" height="220"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Persona_di" bpmnElement="Persona" isHorizontal="true">
+        <dc:Bounds x="40" y="230" width="1750" height="930"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inicio_di" bpmnElement="Inicio" bioc:fill="#D8F5E8" bioc:stroke="#126249">
+        <dc:Bounds x="127" y="332" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="92" y="375" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Registrar_di" bpmnElement="Registrar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="235" y="308" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Clasificar_di" bpmnElement="Clasificar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="435" y="308" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Retomar_di" bpmnElement="Retomar" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="640" y="325" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Contacto_di" bpmnElement="Contacto" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="735" y="308" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Hist_di" bpmnElement="Hist" bioc:fill="#D9F4F3" bioc:stroke="#075F63">
+        <dc:Bounds x="735" y="75" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fecha_di" bpmnElement="Fecha" bioc:fill="#D9F4F3" bioc:stroke="#075F63">
+        <dc:Bounds x="647" y="99" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="599" y="51" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Respuesta_di" bpmnElement="Respuesta" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="1010" y="92" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="923" y="144" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Seguimiento_di" bpmnElement="Seguimiento" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="960" y="308" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Descartar_di" bpmnElement="Descartar" bioc:fill="#D9F4F3" bioc:stroke="#075F63">
+        <dc:Bounds x="1365" y="75" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Descartada_di" bpmnElement="Descartada" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="1632" y="99" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1597" y="142" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Entrevista_di" bpmnElement="Entrevista" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1195" y="308" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Necesidad_di" bpmnElement="Necesidad" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1395" y="526" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Potencial_di" bpmnElement="Potencial" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="1235" y="543" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1207" y="491" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinProspecto_di" bpmnElement="FinProspecto" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1395" y="703" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SinPotencial_di" bpmnElement="SinPotencial" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="1682" y="727" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1647" y="770" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CrearOportunidad_di" bpmnElement="CrearOportunidad" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1005" y="526" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evaluar_di" bpmnElement="Evaluar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="775" y="526" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Viable_di" bpmnElement="Viable" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="640" y="543" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="612" y="491" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Preparar_di" bpmnElement="Preparar" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="485" y="543" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Proponer_di" bpmnElement="Proponer" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="235" y="526" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Acuerdo_di" bpmnElement="Acuerdo" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="235" y="723" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decision_di" bpmnElement="Decision" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="485" y="740" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="457" y="688" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cerrar_di" bpmnElement="Cerrar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="590" y="723" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cerrada_di" bpmnElement="Cerrada" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="832" y="747" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="797" y="790" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ensayo_di" bpmnElement="Ensayo" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="485" y="930" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Piloto_di" bpmnElement="Piloto" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="635" y="913" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Resultados_di" bpmnElement="Resultados" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="860" y="913" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Balance_di" bpmnElement="Balance" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="1115" y="930" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1087" y="878" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Validar_di" bpmnElement="Validar" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1295" y="913" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Validada_di" bpmnElement="Validada" bioc:fill="#D8F5E8" bioc:stroke="#126249">
+        <dc:Bounds x="1592" y="937" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1557" y="980" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revision_di" bpmnElement="Revision" bioc:fill="#FFF2CB" bioc:stroke="#845A0B">
+        <dc:Bounds x="1115" y="1045" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1170" y="993" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinPiloto_di" bpmnElement="FinPiloto" bioc:fill="#EFF6FF" bioc:stroke="#244D75">
+        <dc:Bounds x="1295" y="1028" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FinalPiloto_di" bpmnElement="FinalPiloto" bioc:fill="#FDE4DF" bioc:stroke="#993629">
+        <dc:Bounds x="1592" y="1052" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1557" y="1095" width="106" height="44"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_Inicio_Registrar_di" bpmnElement="F_Inicio_Registrar">
+        <di:waypoint x="163" y="350"/>
+        <di:waypoint x="235" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Registrar_Clasificar_di" bpmnElement="F_Registrar_Clasificar">
+        <di:waypoint x="385" y="350"/>
+        <di:waypoint x="435" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Clasificar_Retomar_di" bpmnElement="F_Clasificar_Retomar">
+        <di:waypoint x="585" y="350"/>
+        <di:waypoint x="640" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Retomar_Contacto_di" bpmnElement="F_Retomar_Contacto">
+        <di:waypoint x="690" y="350"/>
+        <di:waypoint x="735" y="350"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Contacto_Hist_di" bpmnElement="F_Contacto_Hist">
+        <di:waypoint x="810" y="308"/>
+        <di:waypoint x="810" y="159"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Hist_Respuesta_di" bpmnElement="F_Hist_Respuesta">
+        <di:waypoint x="885" y="117"/>
+        <di:waypoint x="1010" y="117"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Respuesta_Seguimiento_di" bpmnElement="F_Respuesta_Seguimiento">
+        <di:waypoint x="1035" y="142"/>
+        <di:waypoint x="1035" y="308"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1040" y="190" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Seguimiento_Fecha_di" bpmnElement="F_Seguimiento_Fecha">
+        <di:waypoint x="960" y="350"/>
+        <di:waypoint x="924" y="350"/>
+        <di:waypoint x="924" y="273"/>
+        <di:waypoint x="725" y="273"/>
+        <di:waypoint x="725" y="117"/>
+        <di:waypoint x="683" y="117"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Fecha_Retomar_di" bpmnElement="F_Fecha_Retomar">
+        <di:waypoint x="665" y="135"/>
+        <di:waypoint x="665" y="325"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Respuesta_Descartar_di" bpmnElement="F_Respuesta_Descartar">
+        <di:waypoint x="1035" y="92"/>
+        <di:waypoint x="1035" y="32"/>
+        <di:waypoint x="1440" y="32"/>
+        <di:waypoint x="1440" y="75"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1210" y="40" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Descartar_Descartada_di" bpmnElement="F_Descartar_Descartada">
+        <di:waypoint x="1515" y="117"/>
+        <di:waypoint x="1632" y="117"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Respuesta_Entrevista_di" bpmnElement="F_Respuesta_Entrevista">
+        <di:waypoint x="1060" y="117"/>
+        <di:waypoint x="1270" y="117"/>
+        <di:waypoint x="1270" y="308"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1277" y="242" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Entrevista_Necesidad_di" bpmnElement="F_Entrevista_Necesidad">
+        <di:waypoint x="1270" y="392"/>
+        <di:waypoint x="1270" y="457"/>
+        <di:waypoint x="1470" y="457"/>
+        <di:waypoint x="1470" y="526"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Necesidad_Potencial_di" bpmnElement="F_Necesidad_Potencial">
+        <di:waypoint x="1395" y="568"/>
+        <di:waypoint x="1285" y="568"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Potencial_FinProspecto_di" bpmnElement="F_Potencial_FinProspecto">
+        <di:waypoint x="1260" y="593"/>
+        <di:waypoint x="1260" y="745"/>
+        <di:waypoint x="1395" y="745"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1263" y="630" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_FinProspecto_SinPotencial_di" bpmnElement="F_FinProspecto_SinPotencial">
+        <di:waypoint x="1545" y="745"/>
+        <di:waypoint x="1682" y="745"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Potencial_Crear_di" bpmnElement="F_Potencial_Crear">
+        <di:waypoint x="1235" y="568"/>
+        <di:waypoint x="1155" y="568"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1153" y="533" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Crear_Evaluar_di" bpmnElement="F_Crear_Evaluar">
+        <di:waypoint x="1005" y="568"/>
+        <di:waypoint x="925" y="568"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Evaluar_Viable_di" bpmnElement="F_Evaluar_Viable">
+        <di:waypoint x="775" y="568"/>
+        <di:waypoint x="690" y="568"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Viable_Cerrar_di" bpmnElement="F_Viable_Cerrar">
+        <di:waypoint x="665" y="593"/>
+        <di:waypoint x="665" y="723"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="670" y="637" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Viable_Preparar_di" bpmnElement="F_Viable_Preparar">
+        <di:waypoint x="640" y="568"/>
+        <di:waypoint x="535" y="568"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="542" y="532" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Preparar_Proponer_di" bpmnElement="F_Preparar_Proponer">
+        <di:waypoint x="485" y="568"/>
+        <di:waypoint x="385" y="568"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Proponer_Acuerdo_di" bpmnElement="F_Proponer_Acuerdo">
+        <di:waypoint x="310" y="610"/>
+        <di:waypoint x="310" y="723"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Acuerdo_Decision_di" bpmnElement="F_Acuerdo_Decision">
+        <di:waypoint x="385" y="765"/>
+        <di:waypoint x="485" y="765"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Decision_Cerrar_di" bpmnElement="F_Decision_Cerrar">
+        <di:waypoint x="535" y="765"/>
+        <di:waypoint x="590" y="765"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="519" y="730" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Cerrar_Cerrada_di" bpmnElement="F_Cerrar_Cerrada">
+        <di:waypoint x="740" y="765"/>
+        <di:waypoint x="832" y="765"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Decision_Ensayo_di" bpmnElement="F_Decision_Ensayo">
+        <di:waypoint x="510" y="790"/>
+        <di:waypoint x="510" y="930"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="516" y="847" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Ensayo_Piloto_di" bpmnElement="F_Ensayo_Piloto">
+        <di:waypoint x="535" y="955"/>
+        <di:waypoint x="635" y="955"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Piloto_Resultados_di" bpmnElement="F_Piloto_Resultados">
+        <di:waypoint x="785" y="955"/>
+        <di:waypoint x="860" y="955"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Resultados_Balance_di" bpmnElement="F_Resultados_Balance">
+        <di:waypoint x="1010" y="955"/>
+        <di:waypoint x="1115" y="955"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Balance_Validar_di" bpmnElement="F_Balance_Validar">
+        <di:waypoint x="1165" y="955"/>
+        <di:waypoint x="1295" y="955"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1180" y="920" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Validar_Validada_di" bpmnElement="F_Validar_Validada">
+        <di:waypoint x="1445" y="955"/>
+        <di:waypoint x="1592" y="955"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Balance_Revision_di" bpmnElement="F_Balance_Revision">
+        <di:waypoint x="1140" y="980"/>
+        <di:waypoint x="1140" y="1045"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1055" y="994" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Revision_FinPiloto_di" bpmnElement="F_Revision_FinPiloto">
+        <di:waypoint x="1165" y="1070"/>
+        <di:waypoint x="1295" y="1070"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1180" y="1035" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_FinPiloto_FinalPiloto_di" bpmnElement="F_FinPiloto_FinalPiloto">
+        <di:waypoint x="1445" y="1070"/>
+        <di:waypoint x="1592" y="1070"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Revision_Ensayo_di" bpmnElement="F_Revision_Ensayo">
+        <di:waypoint x="1115" y="1070"/>
+        <di:waypoint x="510" y="1070"/>
+        <di:waypoint x="510" y="980"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="670" y="1035" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Revision_Preparar_di" bpmnElement="F_Revision_Preparar">
+        <di:waypoint x="1140" y="1095"/>
+        <di:waypoint x="1140" y="1130"/>
+        <di:waypoint x="120" y="1130"/>
+        <di:waypoint x="120" y="451"/>
+        <di:waypoint x="510" y="451"/>
+        <di:waypoint x="510" y="543"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="355" y="1092" width="85" height="25"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Ficha_di" bpmnElement="Ficha">
+        <dc:Bounds x="292" y="93" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="260" y="50" width="100" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Salida_Ficha_di" bpmnElement="Salida_Ficha">
+        <di:waypoint x="310" y="308"/>
+        <di:waypoint x="310" y="143"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Registro_di" bpmnElement="Registro">
+        <dc:Bounds x="480" y="92" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="147" width="100" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Salida_Registro_di" bpmnElement="Salida_Registro">
+        <di:waypoint x="810" y="75"/>
+        <di:waypoint x="810" y="38"/>
+        <di:waypoint x="505" y="38"/>
+        <di:waypoint x="505" y="92"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Propuesta_di" bpmnElement="Propuesta">
+        <dc:Bounds x="159" y="543" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="127" y="598" width="100" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Salida_Propuesta_di" bpmnElement="Salida_Propuesta">
+        <di:waypoint x="235" y="568"/>
+        <di:waypoint x="195" y="568"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Resultado_di" bpmnElement="Resultado">
+        <dc:Bounds x="917" y="800" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="885" y="757" width="100" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Salida_Resultado_di" bpmnElement="Salida_Resultado">
+        <di:waypoint x="935" y="913"/>
+        <di:waypoint x="935" y="850"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
