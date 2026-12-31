@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="5ywIzuDr039l1l_zCcv-">
+    <mxGraphModel dx="2296" dy="1344" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\n    U[\&quot;&lt;b&gt;Usuario / Emprendedor&lt;/b&gt;&lt;br/&gt;(Navegador Web)\&quot;] --&gt;|\&quot;HTTPS / Formularios\&quot;| F[\&quot;&lt;b&gt;Flowable Enterprise&lt;/b&gt;&lt;br/&gt;Motor BPMN + Formularios Web&lt;br/&gt;&lt;i&gt;Proceso: Prospección y Validación&lt;/i&gt;&lt;br/&gt;Tópico: registrar-interaccion\&quot;]\n    F &lt;--&gt;|\&quot;REST API /external-job-api&lt;br/&gt;(Polling &amp; Complete)\&quot;| W[\&quot;&lt;b&gt;External Worker (Java)&lt;/b&gt;&lt;br/&gt;RegistrarInteraccionWorker&lt;br/&gt;(Spring Boot - Puerto 8081)\&quot;]\n    W &lt;--&gt;|\&quot;HTTP POST / JSON\&quot;| API[\&quot;&lt;b&gt;Servicios Web REST (Java)&lt;/b&gt;&lt;br/&gt;evaluacion-empresas (Puerto 8080)&lt;br/&gt;• POST /api/empresas/evaluar&lt;br/&gt;• POST /api/interacciones\&quot;]\n    API -.-&gt;|\&quot;JPA / JDBC (Planificado)\&quot;| DB[(\&quot;&lt;b&gt;Base de Datos Relacional&lt;/b&gt;&lt;br/&gt;(PostgreSQL / MySQL)&lt;br/&gt;&lt;i&gt;[Planificado - Entrega 2]&lt;/i&gt;\&quot;)]\n\n    style U fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px\n    style F fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px\n    style W fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px\n    style API fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px\n    style DB fill:#f5f5f5,stroke:#666666,stroke-width:2px,stroke-dasharray: 5 5\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="WobNsr9cxs8Jl0oV-Ysb-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Usuario / Emprendedor&lt;/b&gt;&#xa;(Navegador Web)" mermaidId="n:U" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Usuario / Emprendedor&lt;/b&gt;&#xa;(Navegador Web)" id="WobNsr9cxs8Jl0oV-Ysb-2">
+          <mxCell parent="WobNsr9cxs8Jl0oV-Ysb-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="-9" y="103.5" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Flowable Enterprise&lt;/b&gt;&#xa;Motor BPMN + Formularios Web&#xa;&lt;i&gt;Proceso: Prospección y Validación&lt;/i&gt;&#xa;Tópico: registrar-interaccion" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Flowable Enterprise&lt;/b&gt;&#xa;Motor BPMN + Formularios Web&#xa;&lt;i&gt;Proceso: Prospección y Validación&lt;/i&gt;&#xa;Tópico: registrar-interaccion" id="WobNsr9cxs8Jl0oV-Ysb-3">
+          <mxCell parent="WobNsr9cxs8Jl0oV-Ysb-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="339" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;External Worker (Java)&lt;/b&gt;&#xa;RegistrarInteraccionWorker&#xa;(Spring Boot - Puerto 8081)" mermaidId="n:W" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;External Worker (Java)&lt;/b&gt;&#xa;RegistrarInteraccionWorker&#xa;(Spring Boot - Puerto 8081)" id="WobNsr9cxs8Jl0oV-Ysb-4">
+          <mxCell parent="WobNsr9cxs8Jl0oV-Ysb-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="237" x="738" y="72" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Servicios Web REST (Java)&lt;/b&gt;&#xa;evaluacion-empresas (Puerto 8080)&#xa;• POST /api/empresas/evaluar&#xa;• POST /api/interacciones" mermaidId="n:API" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Servicios Web REST (Java)&lt;/b&gt;&#xa;evaluacion-empresas (Puerto 8080)&#xa;• POST /api/empresas/evaluar&#xa;• POST /api/interacciones" id="WobNsr9cxs8Jl0oV-Ysb-5">
+          <mxCell parent="WobNsr9cxs8Jl0oV-Ysb-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="1177" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Base de Datos Relacional&lt;/b&gt;&#xa;(PostgreSQL / MySQL)&#xa;&lt;i&gt;[Planificado - Entrega 2]&lt;/i&gt;" mermaidId="n:DB" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="&lt;b&gt;Base de Datos Relacional&lt;/b&gt;&#xa;(PostgreSQL / MySQL)&#xa;&lt;i&gt;[Planificado - Entrega 2]&lt;/i&gt;" id="WobNsr9cxs8Jl0oV-Ysb-6">
+          <mxCell parent="WobNsr9cxs8Jl0oV-Ysb-1" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="213" width="144" x="1574" y="41" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTPS / Formularios" mermaidId="e:U-&gt;F#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.49;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="HTTPS / Formularios" id="WobNsr9cxs8Jl0oV-Ysb-7">
+          <mxCell edge="1" parent="WobNsr9cxs8Jl0oV-Ysb-1" source="WobNsr9cxs8Jl0oV-Ysb-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.49;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="WobNsr9cxs8Jl0oV-Ysb-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="REST API /external-job-api&#xa;(Polling &amp; Complete)" mermaidId="e:F-&gt;W#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="REST API /external-job-api&#xa;(Polling &amp; Complete)" id="WobNsr9cxs8Jl0oV-Ysb-8">
+          <mxCell edge="1" parent="WobNsr9cxs8Jl0oV-Ysb-1" source="WobNsr9cxs8Jl0oV-Ysb-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="WobNsr9cxs8Jl0oV-Ysb-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTP POST / JSON" mermaidId="e:W-&gt;API#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;" mermaidBaseValue="HTTP POST / JSON" id="WobNsr9cxs8Jl0oV-Ysb-9">
+          <mxCell edge="1" parent="WobNsr9cxs8Jl0oV-Ysb-1" source="WobNsr9cxs8Jl0oV-Ysb-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=block;startSize=8;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;sourcePerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="WobNsr9cxs8Jl0oV-Ysb-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="JPA / JDBC (Planificado)" mermaidId="e:API-&gt;DB#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="JPA / JDBC (Planificado)" id="WobNsr9cxs8Jl0oV-Ysb-10">
+          <mxCell edge="1" parent="WobNsr9cxs8Jl0oV-Ysb-1" source="WobNsr9cxs8Jl0oV-Ysb-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="WobNsr9cxs8Jl0oV-Ysb-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="WobNsr9cxs8Jl0oV-Ysb-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&#xa;Leyenda: Azul sólido = Implementado (Entrega 1) | Gris punteado = Planificado (Entrega 2)&#xa;&#xa;" vertex="1">
+          <mxGeometry height="30" width="832" x="980" y="379" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
